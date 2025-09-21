@@ -1,0 +1,42 @@
+body,p,h2,h2{
+  margin: 0;
+}
+button,input{
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+}
+button{
+  border:none;
+  background: none;
+  cursor: pointer;
+}
+label,input{
+  vertical-align: middle;
+}
+ul{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a{
+  text-decoration: none;
+}
+table{
+  border-collapse: collapse;
+}
+/* Logo 字体 */
+@font-face {
+  font-family: 'iconfont';
+  src: url('iconfont.woff2?t=1748049360694') format('woff2'),
+       url('iconfont.woff?t=1748049360694') format('woff'),
+       url('iconfont.ttf?t=1748049360694') format('truetype');
+}
+.iconfont {/* left icon */
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+

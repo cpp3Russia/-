@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stardew Valley 模组推荐</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome图标 -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义样式 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#f9d163',
+            secondary: '#333333',
+            accent: '#6b7280',
+            light: '#f3f4f6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .sidebar-item {
+        @apply flex items-center gap-3 p-3 rounded-lg transition-all duration-300 cursor-pointer;
+      }
+      .sidebar-item.active {
+        @apply bg-primary/20 text-primary font-medium;
+      }
+      .nav-item {
+        @apply flex flex-col items-center gap-1 p-3 cursor-pointer transition-all duration-300;
+      }
+      .nav-item.active {
+        @apply text-primary;
+      }
+      .mod-card {
+        @apply bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <div id="app" class="flex flex-col md:flex-row">
+    <!-- 侧边栏 - 移动端默认隐藏 -->
+    <aside id="sidebar" class="hidden md:block w-full md:w-64 bg-white shadow-lg h-screen sticky top-0 z-20">
+      <div class="p-4 border-b">
+        <img src="../images/logo.png" alt="Logo" class="w-16 h-16 mx-auto cursor-pointer" id="logo">
+      </div>
+      
+      <div class="p-4 border-b">
+        <p class="text-center text-gray-500 mb-2">欢迎老乡</p>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li class="flex justify-between"><span>点击过网站的老乡:</span><span>137</span></li>
+          <li class="flex justify-between"><span>一周内最受欢迎模组:</span><span>1356</span></li>
+          <li class="flex justify-between"><span>一月内最受欢迎模组:</span><span>1023</span></li>
+          <li class="flex justify-between"><span>总查看次数最多的模组:</span><span>1023</span></li>
+          <li class="flex justify-between"><span>推荐次数最多的模组:</span><span>1002</span></li>
+        </ul>
+      </div>
+      
+      <div class="p-4">
+        <h3 class="text-xs uppercase text-gray-400 mb-3 px-3">模组分类</h3>
+        <ul class="space-y-1">
+          <li class="sidebar-item" data-page="tool">
+            <i class="fa fa-wrench"></i>
+            <span>工具mod</span>
+          </li>
+          <li class="sidebar-item" data-page="farm">
+            <i class="fa fa-leaf"></i>
+            <span>种地mod</span>
+          </li>
+          <li class="sidebar-item" data-page="fish">
+            <i class="fa fa-fish"></i>
+            <span>钓鱼mod</span>
+          </li>
+          <li class="sidebar-item" data-page="beaut">
+            <i class="fa fa-paint-brush"></i>
+            <span>美化mod</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    
+    <!-- 主内容区 -->
+    <main class="flex-1 flex flex-col">
+      <!-- 顶部导航栏 -->
+      <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="flex items-center justify-between p-4">
+          <!-- 移动端菜单按钮 -->
+          <button id="menuToggle" class="md:hidden text-gray-600">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+          
+          <!-- 导航菜单 -->
+          <nav class="hidden md:flex items-center">
+            <ul class="flex">
+              <li class="nav-item active" data-page="recommend">
+                <i class="fa fa-thumbs-up"></i>
+                <span class="text-sm">建议下载</span>
+              </li>
+              <li class="nav-item" data-page="hot">
+                <i class="fa fa-fire"></i>
+                <span class="text-sm">热门</span>
+              </li>
+              <li class="nav-item" data-page="best_recommend">
+                <i class="fa fa-star"></i>
+                <span class="text-sm">推荐</span>
+              </li>
+              <li class="nav-item" data-page="inst_way">
+                <i class="fa fa-info-circle"></i>
+                <span class="text-sm">安装方法</span>
+              </li>
+            </ul>
+          </nav>
+          
+          <!-- 搜索框 -->
+          <div class="relative w-full md:w-64">
+            <input type="text" placeholder="查找你需要的模组..." 
+                  class="w-full py-2 pl-10 pr-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50">
+            <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          </div>
+        </div>
+      </header>
+      
+      <!-- 页面内容区域 -->
+      <div class="flex-1 p-4 md:p-6">
+        <!-- 登录页面内容 -->
+        <section id="login-page" class="page-content">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">热门模组推荐</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 模组卡片 -->
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34417" target="_blank" class="block">
+                <img src="../images/fery.webp" alt="仙子系列时装" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4 flex justify-between items-start">
+                <div>
+                  <h3 class="font-semibold text-lg mb-2">仙子系列时装</h3>
+                  <p class="text-sm text-gray-500 mb-3">n网号:34417</p>
+                  <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                          onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34417?tab=files&file_id=128380','_blank')">
+                    下载
+                  </button>
+                </div>
+                <span class="text-primary text-xl cursor-pointer hover:text-primary/80 transition-colors">
+                  <i class="fa fa-heart"></i>
+                </span>
+              </div>
+            </div>
+            
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34375" target="_blank" class="block">
+                <img src="../images/pull.webp" alt="推拉岩石" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4 flex justify-between items-start">
+                <div>
+                  <h3 class="font-semibold text-lg mb-2">推拉岩石</h3>
+                  <p class="text-sm text-gray-500 mb-3">n网号:34375</p>
+                  <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                          onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34375?tab=files&file_id=133096','_blank')">
+                    下载
+                  </button>
+                </div>
+                <span class="text-primary text-xl cursor-pointer hover:text-primary/80 transition-colors">
+                  <i class="fa fa-heart"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- 工具模组页面内容 -->
+        <section id="tool-page" class="page-content hidden">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">工具模组</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/33295" target="_blank" class="block">
+                <img src="../images/warp.png" alt="武器强度调整" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">武器强度调整</h3>
+                <p class="text-sm text-gray-500 mb-3">n网号:33295</p>
+                <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                        onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/518?tab=files&file_id=128380','_blank')">
+                  下载
+                </button>
+              </div>
+            </div>
+            
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34487" target="_blank" class="block">
+                <img src="../images/tool2.png" alt="更好的洞穴声音" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">更好的洞穴声音</h3>
+                <p class="text-sm text-gray-500 mb-3">n网号:34487</p>
+                <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                        onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34487?tab=files&file_id=133096','_blank')">
+                  下载
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- 种地模组页面内容 -->
+        <section id="farm-page" class="page-content hidden">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">种地模组</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34512" target="_blank" class="block">
+                <img src="../images/sleep.png" alt="羊更多的花色" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">羊更多的花色</h3>
+                <p class="text-sm text-gray-500 mb-3">n网号:34512</p>
+                <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                        onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34512?tab=files&file_id=128380','_blank')">
+                  下载
+                </button>
+              </div>
+            </div>
+            
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34475" target="_blank" class="block">
+                <img src="../images/fun2.png" alt="杂货店" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">杂货店</h3>
+                <p class="text-sm text-gray-500 mb-3">n网号:34475</p>
+                <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                        onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34475?tab=files&file_id=133096','_blank')">
+                  下载
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- 钓鱼模组页面内容 -->
+        <section id="fish-page" class="page-content hidden">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">钓鱼模组</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/518" target="_blank" class="block">
+                <img src="../images/m11.webp" alt="背包" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">背包</h3>
+                <p class="text-sm text-gray-500 mb-3">n网号:518</p>
+                <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                        onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/518?tab=files&file_id=128380','_blank')">
+                  下载
+                </button>
+              </div>
+            </div>
+            
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/239" target="_blank" class="block">
+                <img src="../images/m12t.webp" alt="npc位置" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">npc位置</h3>
+                <p class="text-sm text-gray-500 mb-3">n网号:239</p>
+                <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                        onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/239?tab=files&file_id=133096','_blank')">
+                  下载
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- 美化模组页面内容 -->
+        <section id="beaut-page" class="page-content hidden">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">美化模组</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34470" target="_blank" class="block">
+                <img src="../images/peny.png" alt="潘妮的肖像编辑" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">潘妮的肖像编辑</h3>
+                <p class="text-sm text-gray-500 mb-3">n网号:34470</p>
+                <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                        onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34470?tab=files&file_id=128380','_blank')">
+                  下载
+                </button>
+              </div>
+            </div>
+            
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34465" target="_blank" class="block">
+                <img src="../images/bea.png" alt="手工艺品追加" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">手工艺品追加</h3>
+                <p class="text-sm text-gray-500 mb-3">n网号:34465</p>
+                <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                        onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34465?tab=files&file_id=133096','_blank')">
+                  下载
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- 热门页面内容 -->
+        <section id="hot-page" class="page-content hidden">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">热门模组</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34529" target="_blank" class="block">
+                <img src="../images/farm_1.png" alt="肥料加强" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4 flex justify-between items-start">
+                <div>
+                  <h3 class="font-semibold text-lg mb-2">肥料加强</h3>
+                  <p class="text-sm text-gray-500 mb-3">n网号:34529</p>
+                  <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                          onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34529?tab=files&file_id=133840','_blank')">
+                    下载
+                  </button>
+                </div>
+                <span class="text-primary text-xl cursor-pointer hover:text-primary/80 transition-colors">
+                  <i class="fa fa-heart"></i>
+                </span>
+              </div>
+            </div>
+            
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34525" target="_blank" class="block">
+                <img src="../images/port.png" alt="人物画像追加" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4 flex justify-between items-start">
+                <div>
+                  <h3 class="font-semibold text-lg mb-2">人物画像追加</h3>
+                  <p class="text-sm text-gray-500 mb-3">n网号:34525</p>
+                  <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                          onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34525?tab=files&file_id=133096','_blank')">
+                    下载
+                  </button>
+                </div>
+                <span class="text-primary text-xl cursor-pointer hover:text-primary/80 transition-colors">
+                  <i class="fa fa-heart"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- 推荐页面内容 -->
+        <section id="best_recommend-page" class="page-content hidden">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">精选推荐模组</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/34054" target="_blank" class="block">
+                <img src="../images/wine.png" alt="葡萄酒汽水" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4 flex justify-between items-start">
+                <div>
+                  <h3 class="font-semibold text-lg mb-2">葡萄酒汽水</h3>
+                  <p class="text-sm text-gray-500 mb-3">n网号:34054</p>
+                  <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                          onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/34054?tab=files&file_id=128380','_blank')">
+                    下载
+                  </button>
+                </div>
+                <span class="text-primary text-xl cursor-pointer hover:text-primary/80 transition-colors">
+                  <i class="fa fa-heart"></i>
+                </span>
+              </div>
+            </div>
+            
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/33731" target="_blank" class="block">
+                <img src="../images/map.png" alt="地图视野优化" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4 flex justify-between items-start">
+                <div>
+                  <h3 class="font-semibold text-lg mb-2">地图视野优化</h3>
+                  <p class="text-sm text-gray-500 mb-3">n网号:33731</p>
+                  <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                          onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/33731?tab=files&file_id=133763','_blank')">
+                    下载
+                  </button>
+                </div>
+                <span class="text-primary text-xl cursor-pointer hover:text-primary/80 transition-colors">
+                  <i class="fa fa-heart"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- 建议下载页面内容 -->
+        <section id="recommend-page" class="page-content hidden">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">建议下载模组</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/518" target="_blank" class="block">
+                <img src="../images/m11.webp" alt="背包" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4 flex justify-between items-start">
+                <div>
+                  <h3 class="font-semibold text-lg mb-2">背包</h3>
+                  <p class="text-sm text-gray-500 mb-3">n网号:518</p>
+                  <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                          onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/518?tab=files&file_id=128380','_blank')">
+                    下载
+                  </button>
+                </div>
+                <span class="text-primary text-xl cursor-pointer hover:text-primary/80 transition-colors">
+                  <i class="fa fa-heart"></i>
+                </span>
+              </div>
+            </div>
+            
+            <div class="mod-card">
+              <a href="https://www.nexusmods.com/stardewvalley/mods/239" target="_blank" class="block">
+                <img src="../images/m12t.webp" alt="npc位置" class="w-full h-48 object-cover">
+              </a>
+              <div class="p-4 flex justify-between items-start">
+                <div>
+                  <h3 class="font-semibold text-lg mb-2">npc位置</h3>
+                  <p class="text-sm text-gray-500 mb-3">n网号:239</p>
+                  <button class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-md transition-colors"
+                          onclick="window.open('https://www.nexusmods.com/stardewvalley/mods/239?tab=files&file_id=133096','_blank')">
+                    下载
+                  </button>
+                </div>
+                <span class="text-primary text-xl cursor-pointer hover:text-primary/80 transition-colors">
+                  <i class="fa fa-heart"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- 安装方法页面内容 -->
+        <section id="inst_way-page" class="page-content hidden">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800">模组安装方法</h2>
+          <div class="bg-white rounded-xl shadow-md p-6 max-w-3xl mx-auto">
+            <ol class="space-y-6">
+              <li class="flex gap-4">
+                <span class="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">1</span>
+                <div>
+                  <p class="mb-2">首先需要一个n网账号，没有账号的请点击 
+                    <button class="text-primary hover:underline font-medium" 
+                            onclick="window.open('https://users.nexusmods.com/register','_blank')">
+                      注册
+                    </button>
+                  </p>
+                </div>
+              </li>
+              
+              <li class="flex gap-4">
+                <span class="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">2</span>
+                <div>
+                  <p class="mb-2">查找所需模组，进入模组页面后点击“下载”按钮进行下载。</p>
+                  <img src="../images/p1.png" alt="下载示例" class="rounded-lg shadow-sm w-full max-w-md my-3">
+                </div>
+              </li>
+              
+              <li class="flex gap-4">
+                <span class="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">3</span>
+                <div>
+                  <p class="mb-2">下载完成后，将压缩包解压到游戏的“Mods”文件夹中。</p>
+                  <img src="../images/p2.png" alt="安装示例" class="rounded-lg shadow-sm w-full max-w-md my-3">
+                </div>
+              </li>
+              
+              <li class="flex gap-4">
+                <span class="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">4</span>
+                <div>
+                  <p>启动游戏即可</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 页面切换功能
+    document.addEventListener('DOMContentLoaded', function() {
+      // 获取所有导航项和页面内容
+      const navItems = document.querySelectorAll('.nav-item, .sidebar-item');
+      const pageContents = document.querySelectorAll('.page-content');
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      const logo = document.getElementById('logo');
+      
+      // 移动端菜单切换
+      menuToggle.addEventListener('click', function() {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('fixed');
+        sidebar.classList.toggle('inset-0');
+        sidebar.classList.toggle('z-50');
+      });
+      
+      // Logo点击返回登录页
+      logo.addEventListener('click', function() {
+        switchPage('login');
+      });
+      
+      // 导航项点击事件
+      navItems.forEach(item => {
+        item.addEventListener('click', function() {
+          const page = this.getAttribute('data-page');
+          switchPage(page);
+          
+          // 移动端点击后隐藏侧边栏
+          if (window.innerWidth < 768) {
+            sidebar.classList.add('hidden');
+          }
+        });
+      });
+      
+      // 页面切换函数
+      function switchPage(pageName) {
+        // 隐藏所有页面
+        pageContents.forEach(content => {
+          content.classList.add('hidden');
+        });
+        
+        // 显示目标页面
+        const targetPage = document.getElementById(`${pageName}-page`);
+        if (targetPage) {
+          targetPage.classList.remove('hidden');
+          
+          // 添加淡入动画
+          targetPage.style.opacity = '0';
+          targetPage.style.transition = 'opacity 0.3s ease-in-out';
+          setTimeout(() => {
+            targetPage.style.opacity = '1';
+          }, 10);
+        }
+        
+        // 更新导航激活状态
+        navItems.forEach(item => {
+          item.classList.remove('active');
+          if (item.getAttribute('data-page') === pageName) {
+            item.classList.add('active');
+          }
+        });
+        
+        // 更新页面标题
+        document.title = getPageTitle(pageName);
+        
+        // 滚动到顶部
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      
+      // 获取页面标题
+      function getPageTitle(pageName) {
+        const titles = {
+          'login': 'Stardew Valley 模组推荐',
+          'tool': '工具模组 - Stardew Valley',
+          'farm': '种地模组 - Stardew Valley',
+          'fish': '钓鱼模组 - Stardew Valley',
+          'beaut': '美化模组 - Stardew Valley',
+          'hot': '热门模组 - Stardew Valley',
+          'best_recommend': '精选推荐 - Stardew Valley',
+          'recommend': '建议下载 - Stardew Valley',
+          'inst_way': '安装方法 - Stardew Valley'
+        };
+        return titles[pageName] || 'Stardew Valley 模组推荐';
+      }
+      
+      // 窗口大小变化时处理移动端菜单
+      window.addEventListener('resize', function() {
+        if (window.innerWidth >= 768) {
+          sidebar.classList.remove('hidden', 'fixed', 'inset-0', 'z-50');
+          sidebar.classList.add('block');
+        } else {
+          sidebar.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

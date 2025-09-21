@@ -1,0 +1,38 @@
+.register
+{
+  background-color: #1c8139;
+  border:1px solid #1c8139;
+  width: 80px;
+  height: 30px;
+  border-radius: 5px;
+  margin-left: 5px;
+  font-size: 18px;
+}
+
+#content p
+{
+  color: #fff;
+  font-size: 18px;
+  line-height: 55px;
+  margin-left: 40px;
+}
+
+#content .example{
+  width: 350px;
+  height: 200px;
+  margin-left: 40px;
+}
+
+#content .example1{
+  width: 350px;
+  height: 200px;
+  margin-left: 50px;
+}
+
+.img-d{
+  position: absolute;
+  width: 350px;
+  height: 546px;
+  right: 160px;
+  bottom: 70px;
+}

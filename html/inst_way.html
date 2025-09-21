@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>system</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/login.css" />
+  <link rel="stylesheet" href="../css/leftBar.css" />
+  <link rel="stylesheet" href="../css/navBar.css" />
+  <link rel="stylesheet" href="../css/inst_way.css" />
+  <link rel="stylesheet" href="../fonts/iconfont.css" />
+  <link rel="stylesheet" href="../font_nav/iconfont.css" />
+  <link rel="stylesheet" href="../font_search/iconfont.css" />
+  <link rel="stylesheet" href="../font_good/iconfont.css" />
+  <link rel="stylesheet" href="../font_install/iconfont.css" />
+</head>
+<body>
+  <div id="wrap">
+    <div id="leftBar">
+     <img onclick="window.location.assign('./login.html')" class="logo" src="../images/logo.png"  />
+      <div class="message">
+        <p class="left menu">欢迎老乡</p>
+        <p class="left menu">点击过网站的老乡:137</p>
+        <p class="left menu">一周内最受欢迎模组:1356</p>
+        <p class="left menu">一月内最受欢迎模组:1023</p>
+        <p class="left menu">总查看次数最多的模组:1023</p>
+        <p class="left menu">推荐次数最多的模组:1002</p>
+      </div>
+      <ul class="action">
+        <!-- <i>0</i> --><!-- number count -->
+        <!-- <a href="#"> -->
+        <li onclick="window.location.assign('./tool.html')">
+          <span class="iconfont">&#xe6fa;</span>工具mod
+        </li>
+        <li onclick="window.location.assign('./farm.html')">
+          <span class="iconfont">&#xe6fb;</span>种地mod
+        </li>
+        <li onclick="window.location.assign('./fish.html')">
+          <span class="iconfont">&#xe6fc;</span>钓鱼mod
+        </li>
+        <li onclick="window.location.assign('./beaut.html')">
+          <span class="iconfont">&#xe6fd;</span>美化mod
+        </li>
+      </ul>
+    </div>
+    <div id="navBar">
+      <ul class="navWrap">
+        <li >
+          <span class="iconfont">&#xe653;</span>
+          <span class="commendText" onclick="window.location.assign('./recommend.html')">建议下载</span>
+        </li>
+        <li>
+          <span class="iconfont">&#xe681;</span>
+          <span class="commendText" onclick="window.location.assign('./hot.html')">热门</span>
+        </li>
+        <li >
+          <span class="iconfont">&#xe606;</span>
+          <span class="commendText" onclick="window.location.assign('./best_recommend.html' )">推荐</span>
+        </li>
+        <li style="color:#f9d163">
+          <span class="iconfont">&#xe615;</span>
+          <span class="commendText" onclick="window.location.assign('./inst_way.html')">安装方法</span>
+        </li>
+      </ul>
+      <div class="search">
+        <input type="text" placeholder="查找你需要的模组...">
+        <button>
+          <span class="iconfont">&#xe607;</span>
+        </button>
+      </div>
+    </div>
+    <div id="content">
+    <p>1、首先需要一个n网账号，没有账号的请点击<button class="register" onClick="window.open('https://users.nexusmods.com/register','_blank')">注册</button></p>
+    <p>2、查找所需模组，进入模组页面后点击“下载”按钮进行下载。</p>
+    <img class="example" src="../images/p1.png" />
+    <p>3、下载完成后，将压缩包解压到游戏的“Mods”文件夹中。</p>
+     <img class="example1" src="../images/p2.png" />
+    <p>4、启动游戏即可</p>
+    </div>
+    <!-- <img class="img-d" src="../images/way_d.png" /> -->
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "32640266",
+      "name": "search-copy",
+      "font_class": "search",
+      "unicode": "e607",
+      "unicode_decimal": 58887
+    }
+  ]
+}

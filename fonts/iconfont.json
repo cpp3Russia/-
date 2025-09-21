@@ -1,0 +1,44 @@
+{
+  "id": "4930522",
+  "name": "no name",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "38219462",
+      "name": "圣诞冰淇淋",
+      "font_class": "shengdanbingqilin",
+      "unicode": "e6fa",
+      "unicode_decimal": 59130
+    },
+    {
+      "icon_id": "38219474",
+      "name": "圣诞雪花",
+      "font_class": "shengdanxuehua",
+      "unicode": "e6fb",
+      "unicode_decimal": 59131
+    },
+    {
+      "icon_id": "38219476",
+      "name": "圣诞小熊",
+      "font_class": "shengdanxiaoxiong",
+      "unicode": "e6fc",
+      "unicode_decimal": 59132
+    },
+    {
+      "icon_id": "38219477",
+      "name": "圣诞玩偶",
+      "font_class": "shengdanwanou",
+      "unicode": "e6fd",
+      "unicode_decimal": 59133
+    },
+    {
+      "icon_id": "38242021",
+      "name": "圣诞气球",
+      "font_class": "shengdanqiqiu",
+      "unicode": "e6fe",
+      "unicode_decimal": 59134
+    }
+  ]
+}

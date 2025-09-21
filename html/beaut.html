@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>system</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/login.css" />
+  <link rel="stylesheet" href="../css/navBar.css" />
+  <link rel="stylesheet" href="../fonts/iconfont.css" />
+  <link rel="stylesheet" href="../font_nav/iconfont.css" />
+  <link rel="stylesheet" href="../font_search/iconfont.css" />
+  <link rel="stylesheet" href="../font_install/iconfont.css" />
+  <script src="../js/data.js"></script>
+</head>
+<body>
+  <div id="wrap">
+    <div id="leftBar">
+      <img onclick="window.location.assign('./login.html')" class="logo" src="../images/logo.png"  />
+      <div class="message">
+        <p class="left menu">欢迎老乡</p>
+        <p class="left menu">点击过网站的老乡:137</p>
+        <p class="left menu">一周内最受欢迎模组:1356</p>
+        <p class="left menu">一月内最受欢迎模组:1023</p>
+        <p class="left menu">总查看次数最多的模组:1023</p>
+        <p class="left menu">推荐次数最多的模组:1002</p>
+      </div>
+      <ul class="action">
+        <!-- <i>0</i> --><!-- number count -->
+        <!-- <a href="#"> -->
+        <li onclick="window.location.assign('./tool.html')">
+          <span class="iconfont">&#xe6fa;</span>工具mod
+        </li>
+        <li onclick="window.location.assign('./farm.html')">
+          <span class="iconfont">&#xe6fb;</span>种地mod
+        </li>
+        <li onclick="window.location.assign('./fish.html')">
+          <span class="iconfont">&#xe6fc;</span>钓鱼mod
+        </li>
+        <li style="color:#f9d163" onclick="window.location.assign('./beaut.html')">
+          <span class="iconfont">&#xe6fd;</span>美化mod
+        </li>
+      </ul>
+    </div>
+    <div id="navBar">
+      <ul class="navWrap">
+        <li>
+          <span class="iconfont">&#xe653;</span>
+          <span class="commendText" onclick="window.location.assign('./recommend.html')">建议下载</span>
+        </li>
+        <li>
+          <span class="iconfont">&#xe681;</span>
+          <span class="commendText" onclick="window.location.assign('./hot.html')">热门</span>
+        </li>
+        <li>
+          <span class="iconfont">&#xe606;</span>
+          <span class="commendText" onclick="window.location.assign('./best_recommend.html')">推荐</span>
+        </li>
+        <li>
+          <span class="iconfont">&#xe615;</span>
+          <span class="commendText" onclick="window.location.assign('./inst_way.html')">安装方法</span>
+        </li>
+      </ul>
+      <div class="search">
+        <input type="text" placeholder="查找你需要的模组...">
+        <button>
+          <span class="iconfont">&#xe607;</span>
+        </button>
+      </div>
+    </div>
+    <div id="content">
+      <ul class="modList">
+        <li>
+          <a href="https://www.nexusmods.com/stardewvalley/mods/34470" target="_blank">
+            <img src="../images/peny.png" alt="背包">
+          </a>
+          <div class="bar">
+            <h3>潘妮的肖像编辑</h3>
+            <p>
+              <span class="number">n网号:34470</span>
+              <button class="download"
+              onClick="window.open('https://www.nexusmods.com/stardewvalley/mods/34470?tab=files&file_id=128380','_blank')">下载</button>
+            </p>
+          </div>
+        </li>
+        <li>
+          <a href="https://www.nexusmods.com/stardewvalley/mods/34465" target="_blank">
+            <img src="../images/bea.png" / >
+          </a>
+          <div class="bar">
+            <h3>手工艺品追加</h3>
+            <p>
+              <span class="number">n网号:34465</span>
+              <button class="download"
+              onClick="window.open('https://www.nexusmods.com/stardewvalley/mods/34465?tab=files&file_id=133096','_blank')">下载</button>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
